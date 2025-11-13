@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 Invernadero Blockchain</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>🌱 Control Invernadero Blockchain</h1>
+            <div class="wallet-info">
+                <span id="walletStatus">🔴 Desconectado</span>
+                <button id="connectWallet" class="btn-connect">Conectar Wallet</button>
+            </div>
+        </header>
+
+        <!-- Dashboard -->
+        <section class="dashboard" id="dashboard">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>📊 Total Registros</h3>
+                    <p id="totalRegistros">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>✅ Cultivos Óptimos</h3>
+                    <p id="cultivosOptimos">0</p>
+                </div>
+                <div class="stat-card alert">
+                    <h3>🚨 Alertas Activas</h3>
+                    <p id="alertasActivas">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulario de Registro -->
+        <section class="registro-form">
+            <h2>📝 Nuevo Registro</h2>
+            <form id="formRegistro">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>🥬 Lechuga</label>
+                        <select id="lechugaEstado" required>
+                            <option value="Optimo">✅ Óptimo</option>
+                            <option value="Seco">🔔 Seco</option>
+                            <option value="Exceso">⚠️ Exceso</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>🥬 Espinacas</label>
+                        <select id="espinacasEstado" required>
+                            <option value="Optimo">✅ Óptimo</option>
+                            <option value="Seco">🔔 Seco</option>
+                            <option value="Exceso">⚠️ Exceso</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>🥬 Repollo</label>
+                        <select id="repolloEstado" required>
+                            <option value="Optimo">✅ Óptimo</option>
+                            <option value="Seco">🔔 Seco</option>
+                            <option value="Exceso">⚠️ Exceso</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>📝 Observaciones</label>
+                    <textarea id="observaciones" placeholder="Observaciones adicionales..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">🔗 Guardar en Blockchain</button>
+            </form>
+        </section>
+
+        <!-- Lista de Registros -->
+        <section class="registros-list">
+            <h2>📋 Registros Recientes</h2>
+            <div id="listaRegistros" class="registros-container">
+                <!-- Los registros se cargarán aquí -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <p>Procesando en blockchain...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
